@@ -3,9 +3,10 @@ const router = express.Router();
 const { sendEmail } = require('../utils/emailSender');
 const { ownerTemplate, confirmationTemplate } = require('../utils/emailTemplates');
 const { Collaborate } = require('../models/FormSchemas');
+const requireAdmin = require('../middleware/requireAdmin');
 
 // Get all collaborations
-router.get('/', async (req, res) => {
+router.get('/', requireAdmin, async (req, res) => {
     try {
         const items = await Collaborate.find().sort({ createdAt: -1 });
         res.status(200).json(items);

@@ -3,9 +3,10 @@ const router = express.Router();
 const { sendEmail } = require('../utils/emailSender');
 const { ownerTemplate, confirmationTemplate } = require('../utils/emailTemplates');
 const { Contact } = require('../models/FormSchemas');
+const requireAdmin = require('../middleware/requireAdmin');
 
 // Get all contacts
-router.get('/', async (req, res) => {
+router.get('/', requireAdmin, async (req, res) => {
     try {
         const contacts = await Contact.find().sort({ createdAt: -1 });
         res.status(200).json(contacts);
